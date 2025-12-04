@@ -51,7 +51,7 @@ export default function Page() {
             </div>
             <hr/>
             <h2 className="font-mono text-s font-semibold">University:</h2>
-            <h6 className="font-mono text-xs">Current: Math 32A, </h6>
+            <h6 className="font-mono text-xs">Current: Math 32A, CS31 Upcoming: Math 33B, CS32</h6>
             <h2 className="font-mono text-s font-semibold">APs/CC Coursework:</h2>
             <h6 className="font-mono text-xs">
               AP Biology, AP Literature, AP Calculus AB, AP Calculus BC, AP 2D Art, AP Art History, AP Spanish Language & Culture, AP Physics C Mechanics + Electricity & Magnetism, Microeconomics, Java Programming
@@ -75,6 +75,16 @@ export default function Page() {
               <h2 className ="font-mono scroll-m-20 border-b pb-2 text-xl font-semibold tracking-tight first:mt-0"> Projects: </h2>
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="item-1">
+                  <AccordionTrigger className="font-mono">DataLearn Project</AccordionTrigger>
+                  <AccordionContent>
+                    <p className="font-mono">
+                      Language: Python <br/> Concepts: Numpy, Pandas, Sklearn <br/> <br/> Analyzed a kaggle dataset of spotify users and their churn rates, used numpy and pandas for basic data cleaning, organization, and some visualizations. Used sklearn to create a kmeans clustering algorithm and a logarithmic regression model to analyze churned vs non-churned users' qualities. 
+                    </p>
+                    <br/>
+                    <a className ="font-mono text-s underline" href="https://colab.research.google.com/drive/1OcqxDbGmAIcfpC3tSkISaJFi5YqQLt-h?usp=sharing">Colab Notebook</a>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="item-2">
                   <AccordionTrigger className="font-mono">Blackjack</AccordionTrigger>
                   <AccordionContent>
                     <p className="font-mono">
@@ -84,7 +94,7 @@ export default function Page() {
                     <a className ="font-mono text-s underline" href="https://github.com/olivdk/blackJack">Github repo</a>
                   </AccordionContent>
                 </AccordionItem>
-                <AccordionItem value="item-2">
+                <AccordionItem value="item-3">
                   <AccordionTrigger className="font-mono">Portfolio Website</AccordionTrigger>
                   <AccordionContent>
                     <p className="font-mono">
