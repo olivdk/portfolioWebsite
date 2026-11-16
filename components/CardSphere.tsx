@@ -254,16 +254,16 @@ export default function CardSphere({
   useEffect(() => {
     const root = rootRef.current!;
     const photoSlots = Math.max(0, ...Object.keys(photos).map((slot) => Number(slot) + 1));
-    const ALL = buildCards(photoSlots);
-    const heroes = ALL.filter((o) => o.hero);
-    for (const [index, o] of ALL.entries()) {
-      const e = document.createElement('div');
-      e.className = 'csph-c csph-' + o.type;
-      e.style.width = o.w + 'px'; e.style.height = o.h + 'px'; e.style.borderRadius = Math.max(4, o.w * 0.03) + 'px';
-      if (o.bg) e.style.background = o.bg;
-      e.innerHTML = ART[o.type](o.w, o.h, o);
+    const cards = buildCards(photoSlots);
+    const ALL: Card[] = [];
+    for (const [index, o] of cards.entries()) {
       const photo = photos[index];
+      if (photos !== NO_PHOTOS && !photo) continue;
+      const e = document.createElement('div');
+      e.className = 'csph-c';
       if (photo) {
+        e.style.visibility = 'hidden';
+        o.morph = false;
         const img = document.createElement('img');
         img.className = 'csph-photo';
         img.alt = photo.alt;
@@ -277,18 +277,24 @@ export default function CardSphere({
           o.photoFrameWidth = o.w;
           o.w = img.naturalWidth * fit;
           o.h = img.naturalHeight * fit;
-          o.morph = false;
           e.style.width = `${o.w}px`;
           e.style.height = `${o.h}px`;
-          e.style.borderRadius = '0';
-          e.style.background = 'transparent';
-          e.replaceChildren(img);
+          e.appendChild(img);
         }, { once: true });
         img.src = photo.src;
+      } else {
+        e.classList.add('csph-' + o.type);
+        e.style.width = o.w + 'px'; e.style.height = o.h + 'px'; e.style.borderRadius = Math.max(4, o.w * 0.03) + 'px';
+        if (o.bg) e.style.background = o.bg;
+        e.innerHTML = ART[o.type](o.w, o.h, o);
       }
       (e as HTMLDivElement & { _o?: Card })._o = o;
       root.appendChild(e); o.el = e; o.hv = 1;
+      ALL.push(o);
     }
+    if (ALL.length === 0) return;
+    const heroes = ALL.filter((o) => o.hero);
+    const focusCards = heroes.length ? heroes : ALL;
 
     let W = 0, H = 0, u = 1, F = 1, Ax = 1, Ay = 1;
     let pageLeft = 0, pageRight = 0, rootLeft = 0;
@@ -309,7 +315,7 @@ export default function CardSphere({
     if (allowCardOverflow) window.addEventListener('resize', size);
 
     const FRONT = V(0, 0, 1);
-    let rot = qbetween(heroes[0].p, FRONT);
+    let rot = qbetween(focusCards[0].p, FRONT);
     let wv = V(0, 0, 0);
     let drag: { id: number; x: number; y: number; moved: number; card: Card | null } | null = null;
     let lastTouchTap: { x: number; y: number; time: number } | null = null;
@@ -320,11 +326,11 @@ export default function CardSphere({
     const startSnap = (target?: Card | null) => {
       const sp = Math.hypot(wv.x, wv.y, wv.z);
       const ahead = sp > 0 ? qnorm(qmul(qaxis(wv, sp / COAST_DECAY), rot)) : rot;
-      let best = target || heroes[0], bz = -2;
-      if (!target) for (const h of heroes) { const z = qrot(ahead, h.p).z; if (z > bz) { bz = z; best = h; } }
+      let best = target || focusCards[0], bz = -2;
+      if (!target) for (const h of focusCards) { const z = qrot(ahead, h.p).z; if (z > bz) { bz = z; best = h; } }
       const to = qnorm(qmul(qbetween(qrot(rot, best.p), FRONT), rot));
       const ang = 2 * Math.acos(clamp(Math.abs(rot[0] * to[0] + rot[1] * to[1] + rot[2] * to[2] + rot[3] * to[3])));
-      snap = { from: rot, to, t0: performance.now(), ms: 420 + ang * 260, hero: heroes.indexOf(best) }; settled = false;
+      snap = { from: rot, to, t0: performance.now(), ms: 420 + ang * 260, hero: cards.indexOf(best) }; settled = false;
     };
 
     const render = (dt: number) => {
@@ -347,6 +353,7 @@ export default function CardSphere({
       }
       for (const o of ALL) {
         const e = o.el!;
+        if (!o.photo && e.style.visibility === 'hidden') continue;
         const q = qrot(rot, o.p), d = P - q.z, s = 1 / d;
         const sx = cx + q.x * F * s * Ax, sy = cy - q.y * F * s * Ay;
         const k = clamp((q.z - 0.1) / 0.6);
@@ -366,6 +373,7 @@ export default function CardSphere({
         e.style.zIndex = String(Math.round((3 - d) * 1000));
         const opacity = o.hero ? clamp((q.z + 0.9) / 0.3) : clamp((q.z + 0.8) / 0.35);
         e.style.opacity = String(opacity);
+        if (e.style.visibility === 'hidden') e.style.visibility = '';
         if (allowCardOverflow) {
           const center = rootLeft + sx;
           // A full diagonal covers the rotated card, including perspective.

@@ -106,6 +106,42 @@ body {
   margin: 36px auto 0;
 }
 
+@media (max-width: 767px), (hover: none) and (max-height: 600px) {
+  .portfolio {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    padding-block-end: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .masthead {
+    flex: none;
+    min-height: 0;
+  }
+
+  .sphere-slot {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 12px auto;
+    clip-path: inset(0 calc(-1 * var(--inline-inset)));
+  }
+
+  .sphere-slot .csph {
+    min-height: 0;
+  }
+
+  .shuffle-button {
+    position: static;
+    flex: none;
+    align-self: flex-end;
+    min-height: 44px;
+    margin-inline-end: -8px;
+  }
+}
+
 @media (min-width: 1280px) {
   .contact {
     width: 475px;

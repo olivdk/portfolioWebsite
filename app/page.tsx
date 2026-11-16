@@ -11,13 +11,6 @@ const photos: SpherePhotos = Object.fromEntries(
   ),
 );
 
-const previewPhotos: SpherePhotos = {
-  0: { src: '/photo-preview/landscape.png', alt: 'Sample landscape image, 3:2' },
-  1: { src: '/photo-preview/square.png', alt: 'Sample square image, 1:1' },
-  2: { src: '/photo-preview/portrait.png', alt: 'Sample portrait image, 2:3' },
-  3: { src: '/photo-preview/wide.png', alt: 'Sample wide image, 16:9' },
-};
-
 export default function Home() {
   return (
     <main className="portfolio">
@@ -30,7 +23,7 @@ export default function Home() {
           <a href="https://www.linkedin.com/in/oliver-van-der-kouwe-a58501276/" target="_blank" rel="noopener noreferrer">linkedin</a>
         </div>
       </header>
-      <PortfolioSphere initialPhotos={Object.keys(photos).length ? photos : previewPhotos} />
+      <PortfolioSphere initialPhotos={photos} />
     </main>
   );
 }
