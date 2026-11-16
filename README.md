@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PortfolioWebsite
 
-## Getting Started
+Standalone Next.js and TypeScript recreation of the Figma Sites portfolio. The project serves its own assets and does not connect to Figma at runtime.
 
-First, run the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Run `npm run typecheck` to check TypeScript and `npm run build` to export the site into `out/`. Serve that folder with any static web host.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The page uses Helvetica Neue where installed and a Helvetica/Arial fallback elsewhere. The sphere's Inter font is bundled locally.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to Vercel
 
-## Learn More
+Import the repository with the Next.js framework preset and use the repository root. The default build command runs `npm run build`. Optimized photos are committed in `public/portfolio-photos/`, so Vercel can build from the checkout alone.
 
-To learn more about Next.js, take a look at the following resources:
+## Add photos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+With an empty `photos.json`, the sphere shows sample images in four aspect ratios. Adding your first photo replaces the samples with your configured images. Frames follow each image’s proportions and fit within 90% of the original slot dimensions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Put image files in the sibling `Content/` folder. In `photos.json`, map each slot to a path relative to `Content/` and provide alt text. Slots 0–9 get the larger featured positions in the sphere. The shuffle button swaps up to 10 other photos into those positions. For collections larger than 10, use consecutive slot numbers starting at 0. For example:
 
-## Deploy on Vercel
+```json
+{
+  "0": { "file": "editorial/cover.jpg", "alt": "Describe the photograph here" },
+  "3": { "file": "portrait.webp", "alt": "Describe this photograph here" }
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Slots without a photo use the Cue artwork. After changing the manifest or replacing a source photo, run `npm run sync:photos` with the sibling `Content/` folder available. Commit the updated manifest and files in `public/portfolio-photos/`. The script generates WebP files up to 1,600 pixels on the long edge for the sphere and up to 3,200 pixels for the photo viewer. The viewer requests the larger version when a photo opens.
