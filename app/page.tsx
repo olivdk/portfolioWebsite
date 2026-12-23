@@ -1,15 +1,12 @@
-import type { SpherePhotos } from '../components/CardSphere';
-import PortfolioSphere from '../components/PortfolioSphere';
-import photoManifest from '../photos.json';
+import PhotoGrid, { type Photo } from '../components/PhotoGrid';
+import photos from '../photo-catalog.json';
 
-const photos: SpherePhotos = Object.fromEntries(
-  Object.entries(photoManifest as Record<string, { file: string; alt: string }>).map(
-    ([slot, { alt }]) => [
-      slot,
-      { src: `/portfolio-photos/${slot}.webp`, fullSrc: `/portfolio-photos/${slot}-full.webp`, alt },
-    ],
-  ),
-);
+const previewPhotos: Photo[] = [
+  { src: '/photo-preview/landscape.png', alt: 'Sample landscape image, 3:2' },
+  { src: '/photo-preview/square.png', alt: 'Sample square image, 1:1' },
+  { src: '/photo-preview/portrait.png', alt: 'Sample portrait image, 2:3' },
+  { src: '/photo-preview/wide.png', alt: 'Sample wide image, 16:9' },
+];
 
 export default function Home() {
   return (
@@ -23,7 +20,7 @@ export default function Home() {
           <a href="https://www.linkedin.com/in/oliver-van-der-kouwe-a58501276/" target="_blank" rel="noopener noreferrer">linkedin</a>
         </div>
       </header>
-      <PortfolioSphere initialPhotos={photos} />
+      <PhotoGrid initialPhotos={photos.length ? photos : previewPhotos} />
     </main>
   );
 }

@@ -9,19 +9,25 @@ body {
 
 .portfolio {
   --inline-inset: 22px;
-  min-height: 1080px;
+  min-height: 100vh;
   padding-inline: var(--inline-inset);
   overflow-x: clip;
   font: 400 16px/19px "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .masthead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
   min-height: 165px;
   padding-top: 20px;
+  margin-inline: calc(-1 * var(--inline-inset));
+  padding-inline: var(--inline-inset);
+  background: #fff;
 }
 
 .identity {
@@ -40,18 +46,41 @@ body {
 
 .contact a { color: inherit; }
 
-.shuffle-button {
-  position: fixed;
-  z-index: 1;
-  inset-inline-end: calc(var(--inline-inset) - 8px);
-  inset-block-end: max(14px, env(safe-area-inset-bottom));
-  padding: 6px 8px;
+.photo-grid {
+  columns: 3;
+  column-gap: 22px;
+  padding-bottom: 22px;
+}
+
+.photo-tile {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 22px;
+  padding: 0;
   border: 0;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-tile:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .photo-grid { columns: 2; }
+}
+
+@media (max-width: 540px) {
+  .portfolio { --inline-inset: 16px; }
+  .photo-grid { columns: 1; }
 }
 
 .photo-viewer {
@@ -98,48 +127,6 @@ body {
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
-}
-
-.sphere-slot {
-  width: min(96%, 1200px);
-  height: 690px;
-  margin: 36px auto 0;
-}
-
-@media (max-width: 767px), (hover: none) and (max-height: 600px) {
-  .portfolio {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    min-height: 0;
-    padding-block-end: max(14px, env(safe-area-inset-bottom));
-  }
-
-  .masthead {
-    flex: none;
-    min-height: 0;
-  }
-
-  .sphere-slot {
-    flex: 1;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    margin: 12px auto;
-    clip-path: inset(0 calc(-1 * var(--inline-inset)));
-  }
-
-  .sphere-slot .csph {
-    min-height: 0;
-  }
-
-  .shuffle-button {
-    position: static;
-    flex: none;
-    align-self: flex-end;
-    min-height: 44px;
-    margin-inline-end: -8px;
-  }
 }
 
 @media (min-width: 1280px) {
