@@ -23,8 +23,8 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  min-height: 165px;
-  padding-top: 20px;
+  min-height: 100px;
+  padding-block: 12px;
   margin-inline: calc(-1 * var(--inline-inset));
   padding-inline: var(--inline-inset);
   background: #fff;
@@ -47,7 +47,7 @@ body {
 .contact a { color: inherit; }
 
 .photo-grid {
-  columns: 3;
+  columns: 4;
   column-gap: 22px;
   padding-bottom: 22px;
 }
@@ -132,6 +132,5 @@ body {
 @media (min-width: 1280px) {
   .contact {
     width: 475px;
-    margin-top: 6px;
   }
 }

@@ -13,7 +13,7 @@ GitHub includes the generated `photo-catalog.json` and optimized images in `publ
 
 The page uses Helvetica Neue where installed and a Helvetica/Arial fallback elsewhere.
 
-The portfolio shows every photo in `Content/` in a responsive masonry grid, preserving its aspect ratio. It uses three columns on desktop, two on tablets, and one on phones. The opaque white header stays visible while photos scroll behind it. Each reload randomizes the full collection in the browser; clicking a photo opens its larger version. There is no footer or shuffle control.
+The portfolio shows every photo in `Content/` in a responsive masonry grid, preserving its aspect ratio. It uses four columns on desktop, two on tablets, and one on phones. The compact opaque white header stays visible while photos scroll behind it. Each reload randomizes the full collection in the browser; clicking a photo opens its larger version. There is no footer or shuffle control.
 
 ## Deploy to Vercel
 
